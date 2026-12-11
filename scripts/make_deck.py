@@ -31,7 +31,7 @@ def rect(s,x,y,w,h,fill):
 def note(s,t): s.notes_slide.notes_text_frame.text=t
 # 1
 s=slide(); pic(s,A+'hero-full.jpg',0,0,13.333,7.5,'Living room furnished with FurniLink pieces'); title(s,'FurniLink',1.75,.75,5,1.1,66); text(s,'See It. Place It. Love It.',1.8,1.95,5,.6,26); text(s,'[Team member names]',1.8,2.55,4,.4,15,SOFT)
-note(s,'0:30. Good morning. We are FurniLink, a furniture store where you see the piece in your own room before you pay for it.')
+note(s,'0:30. Good morning. We are FurniLink, an Egyptian furniture store where you see the piece in your own room before you pay for it.')
 # 2
 s=slide(); pic(s,A+'hero-empty.jpg',6.4,0,6.933,7.5,'An empty room'); title(s,'Buying furniture online is a guess',.7,.75,5.2,1.9,42)
 for i,(a,b) in enumerate((('Will it fit?','A photo has no sense of scale.'),('Will it match?','A white background hides the clash.'),('Can I send it back?','Not easily. A sofa is not a T-shirt.'))): text(s,a,.7,3.05+i*1.25,5,.5,24,MOSS,True); text(s,b,.7,3.5+i*1.25,5,.5,19,SOFT)
@@ -47,8 +47,8 @@ for i,(f,a,b) in enumerate((('02-products.png','Choose','Pick a piece from the c
 note(s,'0:40. Three steps: choose, place, buy. The visualizer is photo-based. It is a simulation of AR, so it works on any phone or laptop with no app.')
 # 5
 s=slide(); title(s,'Eight products, three categories')
-for i,(f,a,b) in enumerate((('sofa__oat_a','Halden L-Shaped Sofa','$1,890'),('modern_arm_chair_01__cognac_a','Aldo Accent Chair','$560'),('mid_century_lounge_chair_a','Marlow Lounge Chair','$780'),('modern_coffee_table_01_a','Tessel Coffee Table','$420'),('dining_a','Norr Dining Table','$940'),('side_table_01_a','Nook Side Table','$190'),('wooden_display_shelves_01_a','Kubo Bookshelf','$490'),('modern_wooden_cabinet_a','Strand Sideboard','$860'))):
-    x=.7+(i%4)*3.04; y=1.4+(i//4)*2.95; rect(s,x,y,2.82,2.35,C.from_string('DEDAD4')); fit(s,O+f+'.jpg',x,y,2.82,2.35,a); text(s,a,x,y+2.43,2.1,.4,15,INK,True); text(s,b,x+1.9,y+2.43,.92,.4,15,SOFT,align=PP_ALIGN.RIGHT)
+for i,(f,a,b) in enumerate((('sofa__oat_a','Halden L-Shaped Sofa','EGP 48,500'),('modern_arm_chair_01__cognac_a','Aldo Accent Chair','EGP 14,900'),('mid_century_lounge_chair_a','Marlow Lounge Chair','EGP 22,900'),('modern_coffee_table_01_a','Tessel Coffee Table','EGP 9,800'),('dining_a','Norr Dining Table','EGP 26,500'),('side_table_01_a','Nook Side Table','EGP 4,900'),('wooden_display_shelves_01_a','Kubo Bookshelf','EGP 12,500'),('modern_wooden_cabinet_a','Strand Sideboard','EGP 24,500'))):
+    x=.7+(i%4)*3.04; y=1.3+(i//4)*3.05; rect(s,x,y,2.82,2.35,C.from_string('DEDAD4')); fit(s,O+f+'.jpg',x,y,2.82,2.35,a); text(s,a,x,y+2.4,2.8,.3,14,INK,True); text(s,b,x,y+2.64,2.8,.3,14,SOFT)
 note(s,'0:50. Eight real WooCommerce products. Each has a price, dimensions, material and colour. The sofa comes in three colours, the accent chair in two.')
 # 6
 s=slide(DARK); fit(s,X+'04-view-in-your-room.png',.7,1.5,11.93,5.6,'View in your room'); title(s,'Live demo: View in your room',color=WHITE,y=.4)
@@ -56,7 +56,7 @@ note(s,'2:30. SWITCH TO THE BROWSER: http://localhost:8080. 1) Drag the home pag
 # 7
 s=slide(); title(s,'From cart to checkout in two screens'); pic(s,X+'05-cart.png',.7,1.7,5.82,3.64,'Cart',fy=0); pic(s,X+'06-checkout.png',6.82,1.7,5.82,3.64,'Checkout',fy=0)
 text(s,'Cart: change quantities, totals update',.7,5.5,5.8,.5,19,MOSS,True); text(s,'Checkout: one page, no account needed',6.82,5.5,5.8,.5,19,MOSS,True)
-note(s,'0:50. Continue the demo into the cart. Change a quantity and watch the total. Delivery is $49, free above $1,000. Place the order. The payment method is clearly labelled as a demo.')
+note(s,'0:50. Continue the demo into the cart. Change a quantity and watch the total. Delivery is EGP 750, free above EGP 25,000. Show the three payment methods: cash on delivery, InstaPay, mobile wallet. Place the order with cash on delivery.')
 # 8
 s=slide(); title(s,'The merchant runs it all in WooCommerce'); pic(s,X+'09-woocommerce-products.png',.7,1.7,5.82,3.64,'WooCommerce products'); pic(s,X+'11-woocommerce-order-detail.png',6.82,1.7,5.82,3.64,'WooCommerce order'); text(s,'Products and stock',.7,5.5,5.8,.5,22,MOSS,True); text(s,f'Order #{N}: customer, items, total, status',6.82,5.5,5.8,.5,22,MOSS,True)
 note(s,'0:50. Show WooCommerce > Orders in the dashboard. The order we just placed is there. Change its status from Processing to Completed.')
@@ -67,8 +67,8 @@ def flow(y,name,steps,fill,col):
     for i,t in enumerate(steps):
         a=s.shapes.add_shape(MSO_SHAPE.PENTAGON if i==0 else MSO_SHAPE.CHEVRON,I(.7+i*(w+.12)-(0 if i==0 else .12)),I(y+.6),I(w+.12),I(1.3)); a.adjustments[0]=.18; a.fill.solid(); a.fill.fore_color.rgb=fill; a.line.fill.background(); f=a.text_frame; f.word_wrap=True; f.margin_left=I(.28 if i else .12); f.margin_right=I(.14); f.text=t; style(f,16,col,True,PP_ALIGN.CENTER); f.vertical_anchor=MSO_ANCHOR.MIDDLE
 flow(1.6,'Customer',['Add to cart','Enter details','Choose payment','Place order','Get receipt'],MOSS,WHITE); flow(4.1,'Merchant',['Order recorded','Email alert','Review order','Check payment','Update status'],SAND,INK)
-text(s,'Today: demo payment, no money moves. A live store would plug in Stripe or PayPal at “Choose payment”.',.7,6.55,11.9,.5,18,SOFT)
-note(s,'0:50. Walk the top row, then the bottom row. Be clear: the order is real in WooCommerce, the payment is a demo.')
+text(s,'Cash on delivery, InstaPay or mobile wallet. Transfers wait on hold until the merchant confirms them.',.7,6.55,11.9,.5,18,SOFT)
+note(s,'0:50. Walk the top row, then the bottom row. Be clear: the order is real in WooCommerce, but this is a demo, so no money moves. Cards and Meeza could be added through Paymob or Fawry.')
 # 10
 s=slide(); fit(s,X+'08-digital-receipt.png',7.9,.4,4.8,6.7,'Digital receipt'); title(s,'A receipt, the moment they order',.7,.75,6.8,1.6,42); text(s,f'Sent automatically by WooCommerce for test order #{N}\nItems, unit prices, delivery and total\nPayment method and order status\nContact details for help',.7,2.7,6.6,3.2,23,INK,space=14)
 note(s,'0:30. Show the email inbox at http://localhost:8025. This is the actual receipt, generated by the order.')

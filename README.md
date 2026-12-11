@@ -1,6 +1,6 @@
 # FurniLink
 
-**See it. Place it. Love it.** A furniture store where you place the furniture in a room before you buy it. Built with WordPress and WooCommerce.
+**See it. Place it. Love it.** An Egyptian furniture store where you place the furniture in a room before you buy it. Built with WordPress and WooCommerce.
 
 ![View in your room](deliverables/screenshots/04-view-in-your-room.png)
 
@@ -34,7 +34,7 @@ Stop everything with `stop.ps1`.
 4. **Add to cart**, open the cart, change a quantity.
 5. Check out with any made-up details and place the order.
 6. Open http://localhost:8025 and show the receipt.
-7. Open the dashboard, WooCommerce > Orders. Change the status to Completed.
+7. Open the dashboard, WooCommerce > Orders. Change the status to Completed. (InstaPay and wallet orders start On hold until you confirm the transfer.)
 
 ## Take the assignment screenshots yourself
 
@@ -50,7 +50,7 @@ They are already in `deliverables/screenshots`. To retake them, log in to the da
 
 ## What is simulated
 
-- **Payment.** The checkout uses a labelled demo method. Orders are real WooCommerce orders; no money moves. To take real payments, install a provider such as Stripe and enter your own keys.
+- **Payment.** Cash on delivery, InstaPay and mobile wallet all create real WooCommerce orders, but no money moves. For a live store, put your InstaPay address and wallet number in WooCommerce > Settings > Payments. Cards need a Paymob or Fawry account.
 - **AR.** The visualizer places furniture on a photo. It does not track a live camera. Scale is exact in the sample rooms and estimated in uploaded photos.
 - **Email.** Messages are real WooCommerce emails, caught by a local inbox so nothing leaves your computer.
 

@@ -2,6 +2,9 @@
 /* FurniLink theme. Store logic stays in WooCommerce; this file styles it and adds the room visualizer. */
 
 const FL_PLACE_LABEL = 'View in your room';
+const FL_DELIVERY = 750;      // EGP, keep in step with scripts/setup-store.php
+const FL_FREE_OVER = 25000;   // EGP
+function fl_egp($n) { return html_entity_decode(wp_strip_all_tags(wc_price($n))); }
 
 add_action('after_setup_theme', function () {
     add_theme_support('title-tag');
@@ -125,7 +128,8 @@ add_action('woocommerce_single_product_summary', function () {
     $rows['Material'] = $product->get_attribute('Material');
     if ($c = $product->get_attribute('Colour')) $rows['Colours'] = str_replace(' | ', ', ', $c);
     $rows['Category'] = wp_strip_all_tags(wc_get_product_category_list($product->get_id()));
-    $rows['Delivery'] = 'Home delivery ' . wp_strip_all_tags(wc_price(49)) . ', free on orders over ' . wp_strip_all_tags(wc_price(1000, ['decimals' => 0]));
+    $rows['Delivery'] = fl_egp(FL_DELIVERY) . ' anywhere in Egypt, free on orders over ' . fl_egp(FL_FREE_OVER);
+    $rows['Payment'] = 'Cash on delivery, InstaPay or mobile wallet';
     echo '<dl class="specs">';
     foreach ($rows as $k => $v) echo '<div><dt>' . esc_html($k) . '</dt><dd>' . esc_html(html_entity_decode($v)) . '</dd></div>';
     echo '</dl>';

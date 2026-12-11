@@ -1,6 +1,6 @@
 # Grading checklist
 
-Every item was tested in a real browser. Full log: `test-results.txt` (50 of 50 passed).
+Every item was tested in a real browser. Full log: `test-results.txt` (all 59 checks passed).
 
 | Requirement | Where it is | Evidence |
 |---|---|---|
@@ -15,6 +15,7 @@ Every item was tested in a real browser. Full log: `test-results.txt` (50 of 50 
 | WooCommerce integration (screenshot 1) | Dashboard > Products | `screenshots/09-woocommerce-products.png` |
 | Order tracking (screenshot 2) | Dashboard > WooCommerce > Orders | `screenshots/10-woocommerce-orders.png`, `11-woocommerce-order-detail.png` |
 | Digital receipt (screenshot 3) | Emailed by WooCommerce for a genuine test order | `screenshots/08-digital-receipt.png` |
+| Egyptian payment methods | Cash on delivery, InstaPay, mobile wallet; prices in EGP | `screenshots/06-checkout.png`, `07b-instapay-confirmation.png` |
 | Order confirmation page | After checkout | `screenshots/07-order-confirmation.png` |
 | Customer payment flow | Report section 6, deck slide 9 | |
 | Merchant payment flow | Report section 7, deck slide 9 | |
@@ -29,4 +30,4 @@ Every item was tested in a real browser. Full log: `test-results.txt` (50 of 50 
 
 ## Optional
 
-Real payments need a provider account (for example Stripe) and your own keys. The assignment's test-order route does not.
+Card payments need a Paymob or Fawry account. Cash on delivery, InstaPay and mobile wallet work for the demo as they are.

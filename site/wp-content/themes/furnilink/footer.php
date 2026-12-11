@@ -14,7 +14,7 @@
       <a href="<?php echo esc_url(wc_get_cart_url()); ?>">Cart</a>
     </nav>
     <div><h2>Contact</h2>
-      <a href="mailto:orders@furnilink.test">orders@furnilink.test</a>
+      <p>Delivering across Egypt</p><a href="mailto:orders@furnilink.test">orders@furnilink.test</a>
       <p class="fine">FurniLink is a university project. Orders are recorded in WooCommerce, but no money is charged and nothing is shipped.</p>
     </div>
   </div>

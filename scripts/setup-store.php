@@ -6,28 +6,31 @@ switch_theme('furnilink');
 
 /* settings */
 foreach ([
-    'blogdescription' => 'See it. Place it. Love it.', 'permalink_structure' => '/%postname%/', 'timezone_string' => 'UTC',
-    'woocommerce_coming_soon' => 'no', 'woocommerce_currency' => 'USD', 'woocommerce_default_country' => 'US:CA', 'woocommerce_calc_taxes' => 'no',
+    'blogdescription' => 'See it. Place it. Love it.', 'permalink_structure' => '/%postname%/', 'timezone_string' => 'Africa/Cairo',
+    'woocommerce_coming_soon' => 'no', 'woocommerce_currency' => 'EGP', 'woocommerce_currency_pos' => 'left_space', 'woocommerce_price_num_decimals' => '0', 'woocommerce_default_country' => 'EG:EGC', 'woocommerce_allowed_countries' => 'specific', 'woocommerce_specific_allowed_countries' => ['EG'], 'woocommerce_calc_taxes' => 'no',
     'woocommerce_default_customer_address' => 'base', 'woocommerce_dimension_unit' => 'cm', 'woocommerce_weight_unit' => 'kg', 'woocommerce_enable_guest_checkout' => 'yes',
     'woocommerce_checkout_phone_field' => 'required', 'woocommerce_enable_coupons' => 'no', 'woocommerce_enable_reviews' => 'no', 'woocommerce_allow_tracking' => 'no', 'woocommerce_task_list_hidden' => 'yes',
     'woocommerce_show_marketplace_suggestions' => 'no', 'woocommerce_manage_stock' => 'yes', 'woocommerce_cart_redirect_after_add' => 'no', 'woocommerce_enable_ajax_add_to_cart' => 'yes',
     'woocommerce_store_address' => 'FurniLink (university project)', 'woocommerce_email_from_name' => 'FurniLink', 'woocommerce_email_from_address' => 'orders@furnilink.test',
     'woocommerce_email_base_color' => '#4d5741', 'woocommerce_email_background_color' => '#efe9df', 'woocommerce_email_body_background_color' => '#ffffff', 'woocommerce_email_text_color' => '#2a2723', 'woocommerce_email_footer_text_color' => '#6b655b',
     'woocommerce_email_header_image' => content_url('themes/furnilink/assets/img/email-logo.png'),
-    'woocommerce_email_footer_text' => "FurniLink. See it. Place it. Love it.<br>Questions about your order? orders@furnilink.test<br>University project: no money was charged.",
+    'woocommerce_email_footer_text' => "FurniLink. See it. Place it. Love it.<br>Questions about your order? orders@furnilink.test<br>University project: no money was charged and nothing will be delivered.",
     'woocommerce_onboarding_profile' => ['skipped' => true, 'completed' => true],
     'woocommerce_customer_processing_order_settings' => ['enabled' => 'yes', 'subject' => 'Your FurniLink receipt for order #{order_number}', 'heading' => 'Thank you for your order', 'additional_content' => 'Keep this email as your receipt. Need help? Reply to orders@furnilink.test and mention order #{order_number}.', 'email_type' => 'html'],
     'woocommerce_new_order_settings' => ['enabled' => 'yes', 'recipient' => 'orders@furnilink.test', 'subject' => 'New FurniLink order #{order_number}', 'heading' => 'New order #{order_number}', 'email_type' => 'html', 'additional_content' => ''],
-    'woocommerce_cod_settings' => ['enabled' => 'yes', 'title' => 'Demo payment (no money is charged)', 'description' => 'This is a test checkout. Your order is recorded in WooCommerce and you get a receipt, but no payment is taken.', 'instructions' => '', 'enable_for_methods' => [], 'enable_for_virtual' => 'yes'],
+    'woocommerce_cod_settings' => ['enabled' => 'yes', 'title' => 'Cash on delivery', 'description' => 'Pay in cash when your furniture arrives. This is a university demo, so nothing is delivered or charged.', 'instructions' => '', 'enable_for_methods' => [], 'enable_for_virtual' => 'yes'],
+    'woocommerce_customer_on_hold_order_settings' => ['enabled' => 'yes', 'subject' => 'Your FurniLink receipt for order #{order_number}', 'heading' => 'Thank you for your order', 'additional_content' => 'Keep this email as your receipt. Need help? Write to orders@furnilink.test and mention order #{order_number}.', 'email_type' => 'html'],
+    'woocommerce_gateway_order' => ['cod' => 0, 'fl_instapay' => 1, 'fl_wallet' => 2],
 ] as $k => $v) update_option($k, $v);
 delete_transient('_wc_activation_redirect');
 
 /* delivery */
 $zone = new WC_Shipping_Zone(0);
-if (!$zone->get_shipping_methods()) {
-    $a = $zone->add_shipping_method('flat_rate'); update_option("woocommerce_flat_rate_{$a}_settings", ['title' => 'Home delivery', 'tax_status' => 'none', 'cost' => '49']);
-    $b = $zone->add_shipping_method('free_shipping'); update_option("woocommerce_free_shipping_{$b}_settings", ['title' => 'Free home delivery', 'requires' => 'min_amount', 'min_amount' => '1000', 'ignore_discounts' => 'no']);
-}
+if (!$zone->get_shipping_methods()) { $zone->add_shipping_method('flat_rate'); $zone->add_shipping_method('free_shipping'); }
+foreach ($zone->get_shipping_methods() as $m) update_option("woocommerce_{$m->id}_{$m->instance_id}_settings", $m->id === 'flat_rate'
+    ? ['title' => 'Home delivery', 'tax_status' => 'none', 'cost' => '750']
+    : ['title' => 'Free home delivery', 'requires' => 'min_amount', 'min_amount' => '25000', 'ignore_discounts' => 'no']);
+WC_Cache_Helper::get_transient_version('shipping', true);
 
 /* pages */
 function fl_page($slug, $title, $content = '') {
@@ -58,14 +61,14 @@ function fl_attr($name, array $values, $variation, $pos) {
 
 /* catalogue: [sku, name, price, category, room, W, D, H, material, colours => render key, lifestyle, short, long] */
 $items = [
- ['FL-SOFA','Halden L-Shaped Sofa',1890,'Seating','Living room',283,177,95,'Linen-blend upholstery, solid walnut legs',['Oat'=>'sofa__oat','Moss'=>'sofa__moss','Charcoal'=>'sofa__charcoal'],'sofa','A three-seat corner sofa with a full-length chaise, deep cushions and walnut legs that keep it off the floor.'],
- ['FL-COFFEE','Tessel Coffee Table',420,'Tables','Living room',120,60,39,'Cast concrete top, solid oak frame',['Concrete and oak'=>'modern_coffee_table_01'],'coffee','Cast concrete, inlaid with oak at two corners. Low enough to see over and heavy enough to stay put.'],
- ['FL-DINING','Norr Dining Table',940,'Tables','Dining room',200,90,74,'White oak veneer top, solid oak legs',['White oak'=>'dining'],'dining','A Scandinavian table for six with rounded corners and slim legs that splay out of the way of your knees.'],
- ['FL-ARMCHAIR','Aldo Accent Chair',560,'Seating','Living room',82,99,102,'Full-grain leather, solid ash frame',['Cognac'=>'modern_arm_chair_01__cognac','Black'=>'modern_arm_chair_01__black'],'armchair','Loose leather cushions in an open ash frame. Upright enough to read in, deep enough to fall asleep in.'],
- ['FL-SHELF','Kubo Wooden Bookshelf',490,'Storage','Study',108,37,156,'Oak veneer, painted drawer fronts',['Natural oak'=>'wooden_display_shelves_01'],'shelf','Nine open cubes and three drawers. Open at the back, so it can also divide a room.'],
- ['FL-LOUNGE','Marlow Lounge Chair',780,'Seating','Study',101,119,117,'Top-grain leather, moulded oak shell, steel base',['Chestnut'=>'mid_century_lounge_chair'],'lounge','A mid-century swivel chair with a moulded oak shell and leather that softens with use.'],
- ['FL-SIDEBOARD','Strand Sideboard',860,'Storage','Dining room',244,52,68,'Walnut veneer, oak slats, steel feet',['Walnut'=>'modern_wooden_cabinet'],'sideboard','Slatted sliding doors hide the cables and the clutter. Long enough for a 75-inch screen.'],
- ['FL-SIDE','Nook Side Table',190,'Tables','Living room',55,45,55,'Solid oak',['Natural oak'=>'side_table_01'],'side','Three oak shelves in half a square metre. Fits beside the Halden sofa or your bed.'],
+ ['FL-SOFA','Halden L-Shaped Sofa',48500,'Seating','Living room',283,177,95,'Linen-blend upholstery, solid walnut legs',['Oat'=>'sofa__oat','Moss'=>'sofa__moss','Charcoal'=>'sofa__charcoal'],'sofa','A three-seat corner sofa with a full-length chaise, deep cushions and walnut legs that keep it off the floor.'],
+ ['FL-COFFEE','Tessel Coffee Table',9800,'Tables','Living room',120,60,39,'Cast concrete top, solid oak frame',['Concrete and oak'=>'modern_coffee_table_01'],'coffee','Cast concrete, inlaid with oak at two corners. Low enough to see over and heavy enough to stay put.'],
+ ['FL-DINING','Norr Dining Table',26500,'Tables','Dining room',200,90,74,'White oak veneer top, solid oak legs',['White oak'=>'dining'],'dining','A Scandinavian table for six with rounded corners and slim legs that splay out of the way of your knees.'],
+ ['FL-ARMCHAIR','Aldo Accent Chair',14900,'Seating','Living room',82,99,102,'Full-grain leather, solid ash frame',['Cognac'=>'modern_arm_chair_01__cognac','Black'=>'modern_arm_chair_01__black'],'armchair','Loose leather cushions in an open ash frame. Upright enough to read in, deep enough to fall asleep in.'],
+ ['FL-SHELF','Kubo Wooden Bookshelf',12500,'Storage','Study',108,37,156,'Oak veneer, painted drawer fronts',['Natural oak'=>'wooden_display_shelves_01'],'shelf','Nine open cubes and three drawers. Open at the back, so it can also divide a room.'],
+ ['FL-LOUNGE','Marlow Lounge Chair',22900,'Seating','Study',101,119,117,'Top-grain leather, moulded oak shell, steel base',['Chestnut'=>'mid_century_lounge_chair'],'lounge','A mid-century swivel chair with a moulded oak shell and leather that softens with use.'],
+ ['FL-SIDEBOARD','Strand Sideboard',24500,'Storage','Dining room',244,52,68,'Walnut veneer, oak slats, steel feet',['Walnut'=>'modern_wooden_cabinet'],'sideboard','Slatted sliding doors hide the cables and the clutter. Long enough for a 75-inch screen.'],
+ ['FL-SIDE','Nook Side Table',4900,'Tables','Living room',55,45,55,'Solid oak',['Natural oak'=>'side_table_01'],'side','Three oak shelves in half a square metre. Fits beside the Halden sofa or your bed.'],
 ];
 foreach ($items as $i => [$sku,$name,$price,$cat,$room,$w,$d,$h,$mat,$cols,$life,$short]) {
     $id = wc_get_product_id_by_sku($sku); $multi = count($cols) > 1;

@@ -20,8 +20,12 @@ PASS  Add to cart from the room
 PASS  Cart lists three products
 PASS  Subtotal right
 PASS  Quantity change updates totals
-PASS  Free delivery over $1,000
-PASS  Remove works; $49 delivery returns
+PASS  Free delivery over EGP 25,000
+PASS  Remove works; EGP 750 delivery returns
+PASS  Cash on delivery listed first and selected
+PASS  Egyptian payment methods offered
+PASS  Egypt only, governorates listed
+PASS  Prices in EGP
 PASS  Empty checkout is refused
 PASS  Order placed
 PASS  Privacy link works
@@ -30,16 +34,21 @@ PASS  Merchant notification email
 PASS  Receipt shows Sara
 PASS  Receipt shows Aldo
 PASS  Receipt shows Nook
-PASS  Receipt shows 799
-PASS  Receipt shows 49.00
-PASS  Receipt shows Demo payment
-PASS  Receipt shows 85
+PASS  Receipt shows 20,550
+PASS  Receipt shows EGP 750
+PASS  Receipt shows Cash on delivery
+PASS  Receipt shows Cairo
+PASS  Receipt shows 90
 PASS  Receipt shows Processing
 PASS  Receipt shows orders@furnilink.test
+PASS  Wrong phone number is refused
+PASS  InstaPay order waits on hold
+PASS  InstaPay receipt email
 PASS  Products in WooCommerce
 PASS  Order in dashboard
 PASS  Order shows customer, items, total
 PASS  Status can be changed
+PASS  Merchant sees InstaPay order on hold
 PASS  Mobile menu opens
 PASS  Mobile shows Take a photo
 PASS  No sideways scroll /
@@ -49,4 +58,4 @@ PASS  No sideways scroll /cart/
 PASS  No sideways scroll /about/
 PASS  No script errors
 
-50 of 50 passed
+59 of 59 passed

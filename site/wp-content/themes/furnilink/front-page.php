@@ -56,7 +56,9 @@ $shop = wc_get_page_permalink('shop'); ?>
       <div><dt>You see it before you pay</dt><dd>Every piece we sell can be placed in a room. No guessing from a white background.</dd></div>
       <div><dt>The measurements are real</dt><dd>Width, depth and height are on every product, and the visualizer uses the same numbers.</dd></div>
       <div><dt>Your photo stays with you</dt><dd>Room photos open in your browser. They are never sent to us.</dd></div>
-      <div><dt>Delivery is simple</dt><dd>$49 to your home, and free when your order passes $1,000.</dd></div>
+      <div><dt>Delivery is simple</dt><dd><?php echo fl_egp(FL_DELIVERY); ?> to any governorate, and free when your order passes <?php echo fl_egp(FL_FREE_OVER); ?>.</dd></div>
+      <div><dt>Pay the way you like</dt><dd>Cash on delivery, InstaPay or a mobile wallet such as Vodafone Cash.</dd></div>
+      <div><dt>Made for Egypt</dt><dd>Prices in Egyptian pounds, with delivery to every governorate.</dd></div>
     </dl>
   </section>
 
