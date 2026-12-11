@@ -1,0 +1,52 @@
+PASS  Home loads
+PASS  No dead links on home
+PASS  Hero slider moves
+PASS  At least five products
+PASS  Category filter
+PASS  Card colour changes photo
+PASS  Product opens in the room
+PASS  Drag moves it
+PASS  Further back gets smaller
+PASS  Turn changes angle
+PASS  Corner handle resizes
+PASS  Colour switch
+PASS  Second piece placed
+PASS  Remove works
+PASS  Save picture
+PASS  Upload own photo
+PASS  Bad file shows message
+PASS  Empty hint shown
+PASS  Add to cart from the room
+PASS  Cart lists three products
+PASS  Subtotal right
+PASS  Quantity change updates totals
+PASS  Free delivery over $1,000
+PASS  Remove works; $49 delivery returns
+PASS  Empty checkout is refused
+PASS  Order placed
+PASS  Privacy link works
+PASS  Customer receipt email
+PASS  Merchant notification email
+PASS  Receipt shows Sara
+PASS  Receipt shows Aldo
+PASS  Receipt shows Nook
+PASS  Receipt shows 799
+PASS  Receipt shows 49.00
+PASS  Receipt shows Demo payment
+PASS  Receipt shows 85
+PASS  Receipt shows Processing
+PASS  Receipt shows orders@furnilink.test
+PASS  Products in WooCommerce
+PASS  Order in dashboard
+PASS  Order shows customer, items, total
+PASS  Status can be changed
+PASS  Mobile menu opens
+PASS  Mobile shows Take a photo
+PASS  No sideways scroll /
+PASS  No sideways scroll /shop/
+PASS  No sideways scroll /room/
+PASS  No sideways scroll /cart/
+PASS  No sideways scroll /about/
+PASS  No script errors
+
+50 of 50 passed
